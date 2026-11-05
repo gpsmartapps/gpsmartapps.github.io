@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EAPS, Nowra and Sabify: Proposal to the Vice-Chancellor</title>
+<style>
+:root{--bg:#F1F4EE;--ink:#15251B;--mute:#4D5E52;--line:#C3CFC0;--accent:#2B6A3E;--on-accent:#FFFFFF;--warm:#9A6410;--panel:#E3EADE;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A13;--ink:#E9F0E6;--mute:#A3B4A7;--line:#2A3B2F;--accent:#6FBF84;--on-accent:#0F1A13;--warm:#E0A94A;--panel:#17261C}}
+:root[data-theme="dark"]{--bg:#0F1A13;--ink:#E9F0E6;--mute:#A3B4A7;--line:#2A3B2F;--accent:#6FBF84;--on-accent:#0F1A13;--warm:#E0A94A;--panel:#17261C}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:clamp(16px,1.45vw,21px)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.deck{position:relative;height:100%}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,72px) clamp(20px,7vw,120px) 124px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .35s}
+.slide.on{opacity:1;visibility:visible}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(2.8rem,8.5vw,6.8rem);font-weight:700;color:var(--accent);max-width:12ch}
+h2{font-size:clamp(1.8rem,4.2vw,3.3rem);font-weight:700;max-width:24ch;margin-bottom:.7em}
+.sub{font-family:Georgia,serif;font-size:clamp(1.25rem,2.6vw,2.1rem);max-width:28ch;margin:.6em 0 1em;line-height:1.2}
+.meta{color:var(--mute);max-width:46ch;margin:0}
+.by{margin:1.6em 0 0;font-family:Georgia,serif;font-size:1.2em;font-weight:700}
+dl{margin:0;display:grid;gap:1.1em 3em;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));max-width:1100px}
+dl div{border-left:4px solid var(--accent);padding-left:1em}
+dt{font-weight:700;font-size:1.1em;margin-bottom:.2em}
+dd{margin:0;color:var(--mute);max-width:40ch}
+.flow{list-style:none;margin:0 0 1.2em;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2em;counter-reset:s;max-width:1200px}
+.flow li{counter-increment:s;border-top:5px solid var(--accent);padding-top:.7em}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;margin-bottom:.6em}
+.flow strong{display:block;font-size:1.1em;margin-bottom:.2em}
+.flow span{color:var(--mute);font-size:.92em}
+.ask{border-top:2px solid var(--line);padding:.8em 0;max-width:46ch}
+.ask:first-of-type{border-top:0}
+.ask b{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.6em clamp(16px,4vw,48px);padding-bottom:calc(.6em + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.prog{position:absolute;left:0;top:-1px;height:3px;background:var(--accent);width:0;transition:width .3s}
+.stack{min-width:0}
+.front{display:flex;gap:.4em}
+.front span,.host{border:1.5px solid var(--line);background:var(--panel);color:var(--mute);font-weight:700;transition:background .3s,color .3s,border-color .3s}
+.front span{flex:1;text-align:center;padding:.25em 1.2em;border-radius:8px 8px 0 0;border-bottom:0}
+.host{padding:.2em .9em;border-radius:0 0 8px 8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl{background:var(--accent)!important;color:var(--on-accent)!important;border-color:var(--accent)!important}
+.ctl{display:flex;gap:.5em;align-items:center}
+.bar button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.45em .9em;cursor:pointer}
+.bar button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+@media (max-width:820px){.flow{grid-template-columns:1fr}.slide{justify-content:flex-start;padding-top:28px}.hint,.bar button#f{display:none}.host{font-size:.8em}}
+@media (prefers-reduced-motion:reduce){.slide,.prog,.front span,.host{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide on" id="s1" data-app="all" aria-label="Title">
+<h1>EAPS, Nowra and Sabify</h1>
+<p class="sub">Exams and attendance you can trust, on one campus sign-in.</p>
+<p class="meta">A proposal to the Vice-Chancellor, Michael Okpara University of Agriculture, Umudike.</p>
+<p class="by">Presented by REAi Forged</p>
+</section>
+
+<section class="slide" id="s2" data-app="all" aria-label="The problem">
+<h2>Two things the university cannot afford to get wrong</h2>
+<dl>
+<div><dt>Exams</dt><dd>Impersonation is hard to catch in a full hall, and there is little record of what happened during the exam.</dd></div>
+<div><dt>Attendance</dt><dd>Signing for a friend who is not in the room is easy on paper, and no lecturer can check every face.</dd></div>
+<div><dt>The campus we have</dt><dd>Classrooms have no projectors and Wi-Fi is poor, so the solution cannot depend on either.</dd></div>
+</dl>
+</section>
+
+<section class="slide" id="s3" data-app="e" aria-label="EAPS">
+<h2>EAPS: exams that prove who sat them</h2>
+<dl>
+<div><dt>Verified students</dt><dd>Face matching with a liveness check, plus location checks that the student is at the exam venue.</dd></div>
+<div><dt>Watched throughout</dt><dd>Monitoring continues during the exam and every violation is recorded.</dd></div>
+<div><dt>Run by the right people</dt><dd>Question banks, scheduling and results are managed by Deans, HODs, exam officers, lecturers and invigilators, each within their role.</dd></div>
+</dl>
+</section>
+
+<section class="slide" id="s4" data-app="n" aria-label="Nowra">
+<h2>Nowra: attendance that needs no hardware</h2>
+<ol class="flow">
+<li><strong>Face liveness</strong><span>A live face, not a photo.</span></li>
+<li><strong>Ultrasound</strong><span>Confirms the phone is inside the room.</span></li>
+<li><strong>Motion gesture</strong><span>A short movement only a real person holding the phone can make.</span></li>
+<li><strong>Spoken PIN</strong><span>The lecturer reads out a code that keeps changing.</span></li>
+<li><strong>Submit</strong><span>Marked present, late or grace, by when it arrives.</span></li>
+</ol>
+<p class="meta">Each class has a flexible attendance window of up to one hour, divided into present, late and grace phases. No projector, no scanner, no extra equipment.</p>
+</section>
+
+<section class="slide" id="s5" data-app="s" aria-label="Sabify">
+<h2>Sabify: the host that connects them</h2>
+<dl>
+<div><dt>One sign-in</dt><dd>Students and staff use their Sabify account for EAPS, Nowra and future campus apps.</dd></div>
+<div><dt>One student record</dt><dd>Student records load from the school portal when a student signs up.</dd></div>
+<div><dt>One face enrolment</dt><dd>A student enrols once, in Sabify. Any approved app asks Sabify to verify a face and never keeps the face data itself.</dd></div>
+<div><dt>Roles by level</dt><dd>Administrators manage only what their level allows.</dd></div>
+</dl>
+</section>
+
+<section class="slide" id="s6" data-app="all" aria-label="Data protection">
+<h2>Built to protect student data</h2>
+<dl>
+<div><dt>Encrypted at rest</dt><dd>Personal details and face data are stored encrypted.</dd></div>
+<div><dt>Each app sees only what it needs</dt><dd>Every app is approved for specific data and nothing more.</dd></div>
+<div><dt>Clear consent</dt><dd>Students see a biometric consent screen before enrolling their face.</dd></div>
+<div><dt>Accountable by design</dt><dd>Access follows roles, and key actions are written to an audit log.</dd></div>
+</dl>
+</section>
+
+<section class="slide" id="s7" data-app="all" aria-label="The request">
+<h2>Start with a pilot, then grow</h2>
+<div class="ask"><b>Approve a free pilot</b>EAPS and Nowra in one college for one semester, signed in through Sabify, on our free limited-access plan, which is more than enough for a pilot.</div>
+<div class="ask"><b>Appoint a contact office</b>To coordinate staff training. No new access to university systems is needed, because we work only with students’ public records.</div>
+<div class="ask"><b>Back it if it works</b>Review the exam and attendance results together. If the pilot does well, we ask for the university’s full backing to take it across the campus.</div>
+<p class="meta" style="margin-top:1em">Emergency response and school voting are already planned on the same platform.</p>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Slide controls">
+<div class="prog" id="p"></div>
+<div class="stack" aria-label="Platform map">
+<div class="front"><span id="te">EAPS</span><span id="tn">Nowra</span></div>
+<div class="host" id="th">Sabify · one sign-in, one student record</div>
+</div>
+<span class="ctl">
+<span id="c" aria-live="polite">1 / 7</span>
+<button id="b" aria-label="Previous slide">Back</button>
+<button id="n" aria-label="Next slide">Next</button>
+<button id="f" aria-label="Toggle full screen">Full screen</button>
+</span>
+</nav>
+
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.slide')),n=s.length,i=0,
+c=document.getElementById('c'),p=document.getElementById('p'),
+te=document.getElementById('te'),tn=document.getElementById('tn'),th=document.getElementById('th');
+function go(k,write){
+i=Math.max(0,Math.min(n-1,k));
+s.forEach(function(e,j){e.classList.toggle('on',j===i);e.inert=(j!==i);});
+var a=s[i].getAttribute('data-app');
+te.classList.toggle('hl',a==='e'||a==='all');
+tn.classList.toggle('hl',a==='n'||a==='all');
+th.classList.toggle('hl',a==='s'||a==='all');
+c.textContent=(i+1)+' / '+n;
+p.style.width=((i+1)/n*100)+'%';
+if(write!==false&&location.hash!=='#s'+(i+1)){location.hash='s'+(i+1);}
+}
+function fromHash(){var m=/^#s(\d+)$/.exec(location.hash);go(m?parseInt(m[1],10)-1:0,false);}
+window.addEventListener('hashchange',fromHash);
+document.getElementById('n').onclick=function(){go(i+1);};
+document.getElementById('b').onclick=function(){go(i-1);};
+document.getElementById('f').onclick=function(){
+try{if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}catch(e){}
+};
+document.addEventListener('keydown',function(e){
+if(e.target&&e.target.tagName==='BUTTON')return;
+var k=e.key;
+if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(i+1);}
+else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(i-1);}
+else if(k==='Home'){go(0);}
+else if(k==='End'){go(n-1);}
+else if(k==='f'||k==='F'){document.getElementById('f').click();}
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX;},{passive:true});
+document.addEventListener('touchend',function(e){
+if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;
+if(Math.abs(d)>50){go(d<0?i+1:i-1);}
+},{passive:true});
+fromHash();
+})();
+</script>
+</body>
+</html>

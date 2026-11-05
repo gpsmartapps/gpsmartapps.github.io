@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EAPS: Proposal to COLPAS</title>
+<style>
+:root{--bg:#F1F4EE;--ink:#15251B;--mute:#4D5E52;--line:#C3CFC0;--accent:#2B6A3E;--on-accent:#FFFFFF;--warm:#9A6410;--panel:#E3EADE;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A13;--ink:#E9F0E6;--mute:#A3B4A7;--line:#2A3B2F;--accent:#6FBF84;--on-accent:#0F1A13;--warm:#E0A94A;--panel:#17261C}}
+:root[data-theme="dark"]{--bg:#0F1A13;--ink:#E9F0E6;--mute:#A3B4A7;--line:#2A3B2F;--accent:#6FBF84;--on-accent:#0F1A13;--warm:#E0A94A;--panel:#17261C}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:clamp(16px,1.45vw,21px)/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.deck{position:relative;height:100%}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,80px) clamp(20px,7vw,120px) 88px;overflow:auto;opacity:0;visibility:hidden;transition:opacity .35s}
+.slide.on{opacity:1;visibility:visible}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0;line-height:1.05;letter-spacing:-.01em}
+h1{font-size:clamp(3.6rem,13vw,9.5rem);font-weight:700;color:var(--accent)}
+h2{font-size:clamp(1.9rem,4.4vw,3.5rem);font-weight:700;max-width:22ch;margin-bottom:.7em}
+.sub{font-family:Georgia,serif;font-size:clamp(1.3rem,2.8vw,2.3rem);max-width:26ch;margin:.5em 0 1.2em;line-height:1.2}
+.meta{color:var(--mute);max-width:46ch}
+.by{margin:1.6em 0 0;font-family:Georgia,serif;font-size:1.2em;font-weight:700}
+dl{margin:0;display:grid;gap:1.1em 3em;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));max-width:1100px}
+dl div{border-left:4px solid var(--accent);padding-left:1em}
+dt{font-weight:700;font-size:1.1em;margin-bottom:.2em}
+dd{margin:0;color:var(--mute);max-width:40ch}
+.roles{display:flex;flex-wrap:wrap;gap:.5em;margin:1.4em 0 0;padding:0;list-style:none}
+.roles li{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:.25em .9em}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2em;counter-reset:s;max-width:1200px}
+.flow li{counter-increment:s;border-top:5px solid var(--accent);padding-top:.7em}
+.flow li::before{content:counter(s);display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700;margin-bottom:.6em}
+.flow strong{display:block;font-size:1.15em;margin-bottom:.2em}
+.flow span{color:var(--mute);font-size:.95em}
+.ask{border-top:2px solid var(--line);padding:.8em 0;max-width:44ch}
+.ask:first-of-type{border-top:0}
+.ask b{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.7em clamp(16px,4vw,48px);padding-bottom:calc(.7em + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.prog{position:absolute;left:0;top:-1px;height:3px;background:var(--accent);width:0;transition:width .3s}
+.bar button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.45em .9em;cursor:pointer}
+.bar button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+@media (max-width:820px){.flow{grid-template-columns:1fr}.slide{justify-content:flex-start;padding-top:28px}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){.slide,.prog{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<section class="slide on" id="s1" aria-label="Title">
+<h1>EAPS</h1>
+<p class="sub">Evaluation and Assessment Proctoring Software</p>
+<p class="meta">A proposal to the College (COLPAS), Michael Okpara University of Agriculture, Umudike.</p>
+<p class="by">Presented by REAi Forged</p>
+</section>
+
+<section class="slide" id="s2" aria-label="The problem">
+<h2>An exam result is only as trustworthy as the process behind it</h2>
+<dl>
+<div><dt>Who sat the exam?</dt><dd>In a full hall, impersonation is hard to catch by eye.</dd></div>
+<div><dt>Who handled the questions?</dt><dd>Papers and results pass through many hands, with little record of who did what.</dd></div>
+<div><dt>What happened during the exam?</dt><dd>When something goes wrong, there is rarely evidence to settle it.</dd></div>
+</dl>
+</section>
+
+<section class="slide" id="s3" aria-label="What EAPS is">
+<h2>One system, from question bank to result</h2>
+<dl>
+<div><dt>Question banks</dt><dd>Single choice, multiple choice, true or false, fill in the blank and essay questions, kept by academic year and semester.</dd></div>
+<div><dt>Assessments</dt><dd>Staff draw questions from one year and semester, or from all, then schedule the exam in GMT+1.</dd></div>
+<div><dt>Roles that match the college</dt><dd>Each person sees and does only what their post allows.</dd></div>
+</dl>
+<ul class="roles"><li>Dean</li><li>College Exam Officer</li><li>HOD</li><li>Department Exam Officer</li><li>Lecturer</li><li>Invigilator</li></ul>
+</section>
+
+<section class="slide" id="s4" aria-label="How an exam runs">
+<h2>How a student’s exam runs</h2>
+<ol class="flow">
+<li><strong>Sign in</strong><span>With the student’s Sabify account.</span></li>
+<li><strong>Verify face</strong><span>Matched against the enrolled face, with a liveness check.</span></li>
+<li><strong>Check location</strong><span>GPS confirms the student is where the exam is held.</span></li>
+<li><strong>Sit the exam</strong><span>Questions load on the student’s device.</span></li>
+<li><strong>Stay monitored</strong><span>Face checks continue and violations are recorded.</span></li>
+</ol>
+</section>
+
+<section class="slide" id="s5" aria-label="Built for campus">
+<h2>Built for the campus we actually have</h2>
+<dl>
+<div><dt>Installs like an app</dt><dd>EAPS runs as a progressive web app on the student’s phone or laptop.</dd></div>
+<div><dt>Survives patchy connections</dt><dd>Face-recognition models are stored on the device, so a weak signal does not stop verification.</dd></div>
+<div><dt>Scales to large cohorts</dt><dd>Violations are sent in batches, so hundreds of students can sit together without overloading the server.</dd></div>
+</dl>
+</section>
+
+<section class="slide" id="s6" aria-label="Data protection">
+<h2>Student data stays protected</h2>
+<dl>
+<div><dt>Encrypted personal data</dt><dd>Personal fields and face data are stored encrypted.</dd></div>
+<div><dt>Access by role</dt><dd>Staff reach only what their role allows.</dd></div>
+<div><dt>Liveness checks</dt><dd>Designed to defeat photos and replayed video.</dd></div>
+<div><dt>Records of actions</dt><dd>Important actions, such as face enrolment, are written to an audit log.</dd></div>
+</dl>
+</section>
+
+<section class="slide" id="s7" aria-label="The request">
+<h2>Start with one department</h2>
+<div class="ask"><b>Approve a pilot</b>One department, one set of courses, one assessment.</div>
+<div class="ask"><b>Name the people</b>Exam officers and invigilators who will be trained to run it.</div>
+<div class="ask"><b>Review together</b>Look at the results and the violation records, then decide on the wider college.</div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Slide controls">
+<div class="prog" id="p"></div>
+<span>EAPS for COLPAS <span class="hint">· arrow keys, space or swipe to move</span></span>
+<span style="display:flex;gap:.5em;align-items:center">
+<span id="c" aria-live="polite">1 / 7</span>
+<button id="b" aria-label="Previous slide">Back</button>
+<button id="n" aria-label="Next slide">Next</button>
+<button id="f" aria-label="Toggle full screen">Full screen</button>
+</span>
+</nav>
+
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.slide')),n=s.length,i=0,
+c=document.getElementById('c'),p=document.getElementById('p');
+function go(k,write){
+i=Math.max(0,Math.min(n-1,k));
+s.forEach(function(e,j){e.classList.toggle('on',j===i);e.inert=(j!==i);});
+c.textContent=(i+1)+' / '+n;
+p.style.width=((i+1)/n*100)+'%';
+if(write!==false&&location.hash!=='#s'+(i+1)){location.hash='s'+(i+1);}
+}
+function fromHash(){var m=/^#s(\d+)$/.exec(location.hash);go(m?parseInt(m[1],10)-1:0,false);}
+window.addEventListener('hashchange',fromHash);
+document.getElementById('n').onclick=function(){go(i+1);};
+document.getElementById('b').onclick=function(){go(i-1);};
+document.getElementById('f').onclick=function(){
+try{if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}}catch(e){}
+};
+document.addEventListener('keydown',function(e){
+if(e.target&&e.target.tagName==='BUTTON')return;
+var k=e.key;
+if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(i+1);}
+else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(i-1);}
+else if(k==='Home'){go(0);}
+else if(k==='End'){go(n-1);}
+else if(k==='f'||k==='F'){document.getElementById('f').click();}
+});
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX;},{passive:true});
+document.addEventListener('touchend',function(e){
+if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;
+if(Math.abs(d)>50){go(d<0?i+1:i-1);}
+},{passive:true});
+fromHash();
+})();
+</script>
+</body>
+</html>
